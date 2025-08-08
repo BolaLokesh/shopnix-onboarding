@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopnix - Onboarding Wizard</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container-fluid onboarding-container">
+        <!-- Progress Indicator -->
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <ul class="progress-indicator">
+                    <li class="active" id="step1-indicator">
+                        <span class="bubble"></span>
+                        <span class="step-text">Theme</span>
+                    </li>
+                    <li id="step2-indicator">
+                        <span class="bubble"></span>
+                        <span class="step-text">Category</span>
+                    </li>
+                    <li id="step3-indicator">
+                        <span class="bubble"></span>
+                        <span class="step-text">Product</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Wizard Content -->
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="wizard-card">
+                    <!-- Step 1: Theme Selection -->
+                    <div class="wizard-step active" id="step1">
+                        <h2 class="text-center mb-4">Apply a theme</h2>
+                        <p class="text-center mb-5">Select a theme for your shop</p>
+                        
+                        <div class="row theme-selection">
+                            <div class="col-md-4 mb-4">
+                                <div class="card theme-card" data-theme="style-include">
+                                    <div class="card-body text-center">
+                                        <div class="theme-preview orange-theme"></div>
+                                        <h5 class="card-title mt-3">Style include</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="card theme-card" data-theme="tags-theme">
+                                    <div class="card-body text-center">
+                                        <div class="theme-preview turquoise-theme"></div>
+                                        <h5 class="card-title mt-3">Tags theme</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="card theme-card" data-theme="flex-theme">
+                                    <div class="card-body text-center">
+                                        <div class="theme-preview blue-theme"></div>
+                                        <h5 class="card-title mt-3">Flex theme</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary btn-lg next-btn" id="step1-next">Apply & Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Product Categorization -->
+                    <div class="wizard-step" id="step2">
+                        <h2 class="text-center mb-4">Let's add a type, Category and Sub-category</h2>
+                        
+                        <div class="form-group">
+                            <label>Product type *</label>
+                            <input type="text" class="form-control form-control-lg" id="product-type" placeholder="eg - books" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Category (optional)</label>
+                            <input type="text" class="form-control form-control-lg" id="product-category" placeholder="eg - Academic book">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Sub-Category (optional)</label>
+                            <input type="text" class="form-control form-control-lg" id="product-subcategory" placeholder="eg - medical book">
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-5">
+                            <button class="btn btn-outline-secondary btn-lg back-btn" data-step="1">Back</button>
+                            <button class="btn btn-primary btn-lg next-btn" id="step2-next">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Product Details -->
+                    <div class="wizard-step" id="step3">
+                        <h2 class="text-center mb-4">Let's add your first product</h2>
+                        
+                        <div class="scrollable-section">
+                            <h4 class="section-title">Basic Details</h4>
+                            
+                            <div class="form-group">
+                                <label>Product name *</label>
+                                <input type="text" class="form-control form-control-lg" id="product-name" placeholder="eg - anatomy book" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Product Description</label>
+                                <textarea class="form-control" id="product-description" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Add Image(s)</label>
+                                <div class="image-upload-container">
+                                    <div class="image-preview mb-2"></div>
+                                    <input type="file" class="form-control-file" id="product-images" multiple accept="image/*">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="sku-check">
+                                    <label class="form-check-label" for="sku-check">This product has an SKU code</label>
+                                </div>
+                                <input type="text" class="form-control mt-2 sku-input" id="product-sku" placeholder="eg - PROD0001" disabled>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="hsn-check">
+                                    <label class="form-check-label" for="hsn-check">This product has an HSN/SAC code</label>
+                                </div>
+                                <input type="text" class="form-control mt-2 hsn-input" id="product-hsn" placeholder="Enter HSN/SAC code" disabled>
+                            </div>
+                            
+                            <h4 class="section-title mt-5">Pricing Details</h4>
+                            
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="gst-check">
+                                    <label class="form-check-label" for="gst-check">Price inclusive of GST</label>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Net price *</label>
+                                        <input type="number" class="form-control" id="net-price" placeholder="eg - 80" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Discount percentage</label>
+                                        <input type="number" class="form-control" id="discount-percent" placeholder="eg - 40">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Shipping charges (if any)</label>
+                                <input type="number" class="form-control" id="shipping-charges" placeholder="eg - 40">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>List price *</label>
+                                <input type="number" class="form-control" id="list-price" placeholder="eg - 100" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>GST rate</label>
+                                <input type="number" class="form-control" id="gst-rate" placeholder="eg - 20">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Stock level *</label>
+                                <input type="number" class="form-control" id="stock-level" placeholder="eg - 110" required>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <button class="btn btn-outline-secondary btn-lg back-btn" data-step="2">Back</button>
+                            <button class="btn btn-success btn-lg" id="finish-btn">Finish Setup</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <div class="success-icon mb-4">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3">Setup Complete!</h3>
+                    <p class="mb-4">Your shop has been successfully configured. You can now start adding products.</p>
+                    <button class="btn btn-primary" data-dismiss="modal">Go to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

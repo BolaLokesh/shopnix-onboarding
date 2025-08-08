@@ -1,0 +1,250 @@
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.onboarding-container {
+    padding: 2rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.progress-indicator:before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #e0e0e0;
+    z-index: 1;
+}
+
+.progress-indicator li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.progress-indicator .bubble {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.progress-indicator .active .bubble {
+    background-color: #1e90ff;
+}
+
+.progress-indicator .step-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.progress-indicator .active .step-text {
+    color: #1e90ff;
+    font-weight: 500;
+}
+
+/* Wizard Card */
+.wizard-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.wizard-step {
+    display: none;
+}
+
+.wizard-step.active {
+    display: block;
+}
+
+/* Theme Selection */
+.theme-selection {
+    margin: 2rem 0;
+}
+
+.theme-card {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.theme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.theme-card.selected {
+    border-color: #1e90ff;
+}
+
+.theme-preview {
+    height: 120px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.orange-theme {
+    background: linear-gradient(135deg, #ff7b25, #ffa057);
+}
+
+.turquoise-theme {
+    background: linear-gradient(135deg, #40e0d0, #7df2e9);
+}
+
+.blue-theme {
+    background: linear-gradient(135deg, #1e90ff, #6bb1ff);
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-control {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+}
+
+.form-control-lg {
+    padding: 1rem 1.25rem;
+}
+
+.section-title {
+    color: #1e90ff;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+/* Scrollable Section */
+.scrollable-section {
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+/* Image Upload */
+.image-upload-container {
+    border: 2px dashed #ddd;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.image-upload-container:hover {
+    border-color: #1e90ff;
+}
+
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.image-preview-item {
+    width: 80px;
+    height: 80px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #1e90ff;
+    border-color: #1e90ff;
+}
+
+.btn-primary:hover {
+    background-color: #0d7edf;
+    border-color: #0d7edf;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-outline-secondary {
+    color: #666;
+    border-color: #ddd;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #ccc;
+}
+
+/* Success Modal */
+.success-icon {
+    color: #4CAF50;
+    font-size: 4rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .wizard-card {
+        padding: 1.5rem;
+    }
+    
+    .theme-selection {
+        flex-direction: column;
+    }
+    
+    .theme-card {
+        margin-bottom: 1rem;
+    }
+    
+    .scrollable-section {
+        max-height: 400px;
+    }
+}
+
+@media (max-width: 576px) {
+    .progress-indicator .step-text {
+        display: none;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+    }
+}
